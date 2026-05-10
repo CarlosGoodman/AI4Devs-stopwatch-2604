@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronómetro y Cuenta Atrás</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <nav class="mode-selector" role="tablist" aria-label="Selector de modo">
+      <button class="mode-tab active" role="tab" aria-selected="true" data-mode="stopwatch">Cronómetro</button>
+      <button class="mode-tab" role="tab" aria-selected="false" data-mode="countdown">Cuenta atrás</button>
+    </nav>
+
+    <section class="display" aria-label="Tiempo">
+      <div class="time-main">
+        <span class="digits" id="hours">00</span><span class="separator">:</span><span class="digits" id="minutes">00</span><span class="separator">:</span><span class="digits" id="seconds">00</span>
+      </div>
+      <div class="time-ms" id="milliseconds">000</div>
+    </section>
+
+    <div class="countdown-inputs hidden" id="countdownInputs">
+      <label>
+        <span class="visually-hidden">Horas</span>
+        <input type="number" id="inputHours" min="0" max="99" value="0" inputmode="numeric" aria-label="Horas">
+      </label>
+      <span aria-hidden="true">:</span>
+      <label>
+        <span class="visually-hidden">Minutos</span>
+        <input type="number" id="inputMinutes" min="0" max="59" value="0" inputmode="numeric" aria-label="Minutos">
+      </label>
+      <span aria-hidden="true">:</span>
+      <label>
+        <span class="visually-hidden">Segundos</span>
+        <input type="number" id="inputSeconds" min="0" max="59" value="0" inputmode="numeric" aria-label="Segundos">
+      </label>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="btnStart" aria-label="Iniciar o pausar">Start</button>
+      <button class="btn btn-clear" id="btnClear" aria-label="Resetear a cero">Clear</button>
+    </div>
+
+    <!-- Región para anuncios de lector de pantalla (no visible) -->
+    <div class="visually-hidden" aria-live="polite" id="srStatus"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
